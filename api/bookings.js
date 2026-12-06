@@ -29,7 +29,7 @@ module.exports=async (req,res)=>{
     const notes=JSON.stringify({
       carnival_date,arrival_date,departure_date,
       departure_airport:clean(x.departure_airport,120),hotel_class,room,nights,
-      transfer,dietary:clean(x.dietary,200),indicative_only:true
+      transfer,dietary:clean(x.dietary,200),referred_by:clean(x.referred_by,120),indicative_only:true
     });
     await db('bookings',{method:'POST',body:{
       booking_reference:ref,customer_id:customer[0].id,package_type,number_of_guests:guests,

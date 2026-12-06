@@ -756,6 +756,7 @@ document.addEventListener("DOMContentLoaded", () => {
       `Arrival: ${value("arrivalDate") || "Not supplied"}`,
       `Departure: ${value("departureDate") || "Not supplied"}`,
       `Dietary requirements: ${value("dietary") || "None supplied"}`,
+      `Referred by: ${value("referredBy") || "Not supplied"}`,
       `Transport: ${transfer}`,
       "",
       `Indicative starting total: ${money(total)}`,
@@ -863,7 +864,7 @@ document.addEventListener("DOMContentLoaded", () => {
       hotel_class: value("hotelClass"), room_preference: value("roomPreference"),
       hotel_nights: Number(value("hotelNights")), arrival_date: value("arrivalDate"),
       departure_date: value("departureDate"), transfer: value("transfer"),
-      dietary: value("dietary")
+      dietary: value("dietary"), referred_by: value("referredBy")
     };
     savedReviewBooking = null;
     const quotation = requiresQuote(pendingReview);
