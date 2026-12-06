@@ -14,7 +14,8 @@ async function db(path, {method='GET', body, prefer}={}) {
   return data;
 }
 async function paystack(path,options={}) {
-  if(!PAYSTACK_KEY()?.startsWith('sk_test_')) throw new Error('Paystack test secret key is required');
+  const key=PAYSTACK_KEY();
+  if(!key?.startsWith('sk_test_') && !key?.startsWith('sk_live_')) throw new Error('Paystack secret key is required');
   const r=await fetch('https://api.paystack.co'+path,{
     method:options.method||'GET',
     headers:{Authorization:'Bearer '+PAYSTACK_KEY(),'Content-Type':'application/json'},
