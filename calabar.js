@@ -892,7 +892,7 @@ document.addEventListener("DOMContentLoaded", () => {
     if (reviewEdit) reviewEdit.textContent = "Edit Details";
     if (reviewStatus) reviewStatus.textContent = quotation
       ? "This selection needs a final quote. Confirm to submit your enquiry; no payment will be taken."
-      : "Check every detail, tick the box and continue to secure Paystack Test Mode.";
+      : "Check every detail, tick the box and continue to secure Paystack payment.";
     if (reviewConfirm) reviewConfirm.textContent = quotation
       ? "Confirm & Send Enquiry" : "Confirm & Pay";
     setReviewBusy(false);
